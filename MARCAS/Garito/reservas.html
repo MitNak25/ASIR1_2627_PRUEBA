@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garito Eclipse - Reservas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-danger border-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Garito Eclipse</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link " href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link " href="garito.html">El Garito</a></li>
+          <li class="nav-item"><a class="nav-link " href="carta.html">La Carta</a></li>
+          <li class="nav-item"><a class="nav-link " href="nochevieja.html">Nochevieja</a></li>
+          <li class="nav-item"><a class="nav-link active" href="reservas.html">Reservas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <h1 class="mb-4">Reservar entradas</h1>
+
+    <div class="row g-4">
+      <div class="col-md-7">
+        <div class="card bg-black text-light border-secondary">
+          <div class="card-body">
+            <form onsubmit="event.preventDefault(); new bootstrap.Modal(document.getElementById('modalReserva')).show();">
+              <div class="mb-3">
+                <label class="form-label">Nombre y apellidos</label>
+                <input type="text" class="form-control bg-dark text-light border-secondary" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control bg-dark text-light border-secondary" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Tipo de entrada</label>
+                <select class="form-select bg-dark text-light border-secondary">
+                  <option>Entrada Normal (20 €)</option>
+                  <option>Bono 4 Amigos (70 €)</option>
+                  <option>Mesa Reservada 6 personas (150 €)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Cuántas personas sois</label>
+                <input type="number" class="form-control bg-dark text-light border-secondary" value="1" min="1" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Comentarios</label>
+                <textarea class="form-control bg-dark text-light border-secondary" rows="3"></textarea>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="mayorEdad" required>
+                <label class="form-check-label" for="mayorEdad">Soy mayor de 18 años</label>
+              </div>
+              <button type="submit" class="btn btn-danger">Enviar reserva</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="card bg-black text-light border-secondary mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Cómo funciona</h5>
+            <p class="card-text mb-0">Rellena tus datos y te guardamos las entradas. Puedes pagarlas por Bizum cuando te respondamos por WhatsApp o pasar por el bar a recogerlas cualquier tarde antes del día 31.</p>
+          </div>
+        </div>
+
+        <div class="card bg-black text-light border-secondary">
+          <div class="card-body">
+            <h5 class="card-title">Contacto</h5>
+            <p class="mb-1">Teléfono: 999 999 999</p>
+            <p class="mb-1">Correo: contacto@bareclipse.com</p>
+            <p class="mb-0">Dirección: C/ Del Eclipse, 99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalReserva" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content bg-dark text-light border-secondary">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title">Reserva recibida</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">Hemos guardado tu solicitud. Te escribiremos al móvil para confirmar tus entradas.</p>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-black text-light text-center py-3 mt-auto border-top border-secondary">
+    <div class="container">
+      <p class="mb-1">Garito Eclipse - C/ Del Eclipse, 99</p>
+      <small class="text-secondary">Solo para mayores de 18 años</small>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
